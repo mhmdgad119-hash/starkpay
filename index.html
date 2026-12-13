@@ -4,23 +4,27 @@
 <meta charset="utf-8">
 <title>STAR K · Smart Payment</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f1d1b">
+<meta name="theme-color" content="#970101">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="apple-touch-icon" href="logo.png">
 <meta name="description" content="Pay at STAR K with Vodafone Cash or InstaPay.">
 <style>
 :root{
-  --char:#1f1d1b; --char2:#2a2724; --line:#3d3833;
-  --cream:#f3ead9; --cream2:#e6d9bf; --muted:#b9ad98;
-  --caramel:#c08a4a; --voda:#e60000; --err:#ff9b8a; --ok:#9fd3a0;
+  --char:#1c0707; --char2:#2a0d0d; --line:#5a1f1c;
+  --cream:#fdf3d6; --cream2:#f3e2a6; --muted:#d2bc8c;
+  --caramel:#f2c230; --voda:#e60000; --err:#ff9b8a; --ok:#9fd3a0;
 }
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--char);color:var(--cream);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;
+body{background:radial-gradient(120% 60% at 50% 0,#4a0606 0,var(--char) 62%) no-repeat,var(--char);color:var(--cream);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;
   min-height:100vh;padding:max(20px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
 main{max-width:460px;margin:0 auto}
 header{text-align:center;padding:18px 0 26px}
+.logo{display:block;width:min(46vw,190px);height:auto;margin:0 auto;border-radius:50%;box-shadow:0 0 0 4px #970101,0 0 0 6px #f2c230,0 14px 34px rgba(0,0,0,.55)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mark{font:700 44px/1 Georgia,"Times New Roman",serif;letter-spacing:.14em;padding-left:.14em}
 .mark span{color:var(--caramel)}
-.sub{margin-top:10px;font-size:13px;letter-spacing:.32em;color:var(--caramel);font-weight:600}
+.sub{margin-top:22px;font-size:13px;letter-spacing:.32em;color:var(--caramel);font-weight:600}
 .lead{margin-top:14px;color:var(--muted)}
 .card{background:var(--char2);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:18px}
 .card h2{display:flex;align-items:center;gap:12px;font:600 20px/1.2 Georgia,serif}
@@ -31,7 +35,7 @@ header{text-align:center;padding:18px 0 26px}
 .id-row code{flex:1;font:600 19px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--cream);overflow-wrap:anywhere;direction:ltr;text-align:left}
 label{display:block;margin:18px 0 6px;font-size:14px;color:var(--muted)}
 .amt{display:flex;align-items:center;background:var(--char);border:1.5px solid var(--line);border-radius:14px;padding:0 14px}
-.amt:focus-within{border-color:var(--caramel)}
+.amt:focus-within{border-color:var(--caramel);box-shadow:0 0 0 3px rgba(242,194,48,.35)}
 .amt.bad{border-color:var(--err)}
 .amt input{flex:1;min-width:0;background:none;border:0;color:var(--cream);font:600 26px/1 system-ui,sans-serif;padding:14px 0;outline:0;direction:ltr}
 .amt span{color:var(--caramel);font-weight:700;letter-spacing:.06em}
@@ -40,12 +44,13 @@ label{display:block;margin:18px 0 6px;font-size:14px;color:var(--muted)}
 .msg.ok{color:var(--ok)}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:14px;border:1.5px solid var(--caramel);
   background:transparent;color:var(--cream);font:600 16px system-ui,sans-serif;text-decoration:none;cursor:pointer;padding:12px 16px}
-.btn:hover{background:rgba(192,138,74,.14)}
+.btn:hover{background:rgba(242,194,48,.14)}
 .btn.main{background:var(--caramel);color:var(--char)}
-.btn.main:hover{background:#d19a58}
+.btn.main:hover{background:#f9d94e}
 .btn.sm{width:auto;min-height:44px;padding:8px 14px;flex:none}
 .btn+.btn{margin-top:10px}
-.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+.amt input:focus-visible{outline:0}
+.btn:focus-visible,summary:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
 .qr{margin:16px auto 0;background:#fff;border-radius:16px;padding:10px;width:min(100%,300px)}
 .qr img{display:block;width:100%;height:auto;image-rendering:pixelated}
 .hint{margin-top:10px;text-align:center;font-size:14px;color:var(--muted)}
@@ -53,7 +58,7 @@ details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
 summary{cursor:pointer;font-weight:600;color:var(--cream2);min-height:36px}
 ol{margin:8px 0 0 20px;color:var(--muted);font-size:15px}
 li{margin:4px 0}
-.notice{border:1px solid var(--caramel);border-radius:16px;padding:16px;background:rgba(192,138,74,.08);font-size:15px;color:var(--cream2)}
+.notice{border:1px solid var(--caramel);border-radius:16px;padding:16px;background:rgba(242,194,48,.08);font-size:15px;color:var(--cream2)}
 .notice strong{color:var(--cream)}
 footer{text-align:center;margin-top:22px;font-size:13px;color:var(--muted)}
 #toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--cream);color:var(--char);
@@ -65,7 +70,8 @@ footer{text-align:center;margin-top:22px;font-size:13px;color:var(--muted)}
 <body>
 <main>
   <header>
-    <div class="mark">STAR <span>K</span></div>
+    <h1 class="sr">STAR K</h1>
+    <img class="logo" src="logo.png" width="512" height="512" alt="STAR K logo">
     <div class="sub">SMART PAYMENT</div>
     <p class="lead">Choose your preferred payment method.</p>
   </header>
