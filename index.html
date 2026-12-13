@@ -80,40 +80,41 @@ footer{text-align:center;margin-top:22px;font-size:13px;color:var(--muted)}
       <code id="vf-num">01000556022</code>
       <button class="btn sm" type="button" data-copy="01000556022" data-label="Number copied">Copy Number</button>
     </div>
-    <label for="vf-amount">Invoice amount</label>
-    <div class="amt" id="vf-box"><input id="vf-amount" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="vf-msg"><span>EGP</span></div>
+    <label for="vf-amount">Invoice amount (whole pounds, 5 to 60,000)</label>
+    <div class="amt" id="vf-box"><input id="vf-amount" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="vf-msg"><span>EGP</span></div>
     <div class="msg" id="vf-msg" role="status" aria-live="polite"></div>
-    <a class="btn main" href="tel:*9%23">Open Vodafone Cash menu (*9#)</a>
+    <a class="btn main" id="vf-pay" href="#" aria-disabled="true">Pay with Vodafone Cash</a>
+    <p class="hint">Your phone opens the Vodafone Cash transfer with the number and amount filled in. Press call, then enter your wallet PIN on your phone's own screen.</p>
     <details>
       <summary>How to pay</summary>
       <ol>
         <li>Enter your invoice amount above.</li>
-        <li>Copy the number, then open your wallet app or the *9# menu.</li>
-        <li>Choose “Send money” and paste the number.</li>
-        <li>Enter the exact amount and confirm with your PIN.</li>
-        <li>Show the confirmation screen to the cashier.</li>
+        <li>Tap “Pay with Vodafone Cash”, then press call.</li>
+        <li>Check the number and amount on the Vodafone screen.</li>
+        <li>Enter your wallet PIN there to confirm.</li>
+        <li>Show the confirmation message to the cashier.</li>
       </ol>
+      <p class="hint">Not working? Copy the number and send it from your Vodafone Cash app, or dial *9#.</p>
     </details>
   </section>
 
   <!-- InstaPay -->
   <section class="card" aria-labelledby="ip-title">
     <h2 id="ip-title"><span class="ip" aria-hidden="true">Insta<b>Pay</b></span> InstaPay</h2>
+    <a class="btn main" style="margin-top:16px" href="https://ipn.eg/C/Q/seddiq11/instapay?ISIGN=23052602MEQCIBFkd7jyRr717YZPMj8XU3KMpUR9DKD5tuRE+xLvYi0LAiAdhkSfXF2IwVjHLkZ7zKjDU5H64F6FOnKBKFyR6ZuirQ==" rel="noopener">Open InstaPay</a>
+    <p class="hint">Opens the InstaPay app, where you enter the amount and confirm.</p>
     <div class="qr"><img src="instapay-qr.png" width="932" height="931" alt="InstaPay QR code for seddiq11@instapay"></div>
-    <p class="hint">Open your bank app or InstaPay and scan this code.</p>
+    <p class="hint">Paying from another device? Scan this code with InstaPay.</p>
     <div class="id-row">
       <code id="ip-id">seddiq11@instapay</code>
       <button class="btn sm" type="button" data-copy="seddiq11@instapay" data-label="Payment ID copied">Copy Payment ID</button>
     </div>
-    <label for="ip-amount">Payment amount</label>
-    <div class="amt" id="ip-box"><input id="ip-amount" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="ip-msg"><span>EGP</span></div>
-    <div class="msg" id="ip-msg" role="status" aria-live="polite"></div>
     <details>
       <summary>How to pay</summary>
       <ol>
-        <li>Enter your amount above.</li>
-        <li>Scan the QR with InstaPay, or send to the Payment ID.</li>
-        <li>Enter the exact amount and confirm.</li>
+        <li>Tap “Open InstaPay”, or scan the QR.</li>
+        <li>Enter the invoice amount in the app.</li>
+        <li>Confirm the payment.</li>
         <li>Show the confirmation screen to the cashier.</li>
       </ol>
     </details>
@@ -146,28 +147,24 @@ footer{text-align:center;margin-top:22px;font-size:13px;color:var(--muted)}
     b.addEventListener('click',function(){copy(b.dataset.copy,b.dataset.label)});
   });
 
-  // Amount validation: converts Arabic digits, 1–100,000 EGP, max 2 decimals
-  var AR='٠١٢٣٤٥٦٧٨٩';
-  function parse(v){
-    v=v.trim().replace(/[٠-٩]/g,function(d){return AR.indexOf(d)}).replace(/[,٫،]/g,'.');
-    if(!v)return {empty:true};
-    if(!/^\d{1,6}(\.\d{1,2})?$/.test(v))return {err:'Enter a valid amount, e.g. 125 or 125.50'};
-    var n=parseFloat(v);
-    if(n<1)return {err:'Minimum amount is 1.00 EGP'};
-    if(n>100000)return {err:'Maximum amount is 100,000.00 EGP'};
-    return {n:n};
+  var VF='01000556022',AR2='٠١٢٣٤٥٦٧٨٩';
+  var vi=document.getElementById('vf-amount'),vbx=document.getElementById('vf-box'),vm=document.getElementById('vf-msg'),vp=document.getElementById('vf-pay');
+  function vfUpdate(){
+    var v=vi.value.trim().replace(/[٠-٩]/g,function(d){return AR2.indexOf(d)}),ok=false;
+    vbx.classList.remove('bad');vm.className='msg';vm.textContent='';
+    if(v){
+      if(!/^\d{1,5}$/.test(v)){vm.className='msg err';vm.textContent='Enter whole pounds only, e.g. 125';vbx.classList.add('bad')}
+      else if(+v<5||+v>60000){vm.className='msg err';vm.textContent='Vodafone Cash transfers are 5 to 60,000 EGP';vbx.classList.add('bad')}
+      else{ok=true;vm.className='msg ok';vm.textContent='Send exactly '+(+v).toLocaleString('en-US')+'.00 EGP';vp.href='tel:*9*7*'+VF+'*'+(+v)+'%23'}
+    }
+    vp.setAttribute('aria-disabled',ok?'false':'true');vp.style.opacity=ok?'1':'.45';
+    if(!ok)vp.href='#';
   }
-  function wire(inId,boxId,msgId,verb){
-    var i=document.getElementById(inId),b=document.getElementById(boxId),m=document.getElementById(msgId);
-    i.addEventListener('input',function(){
-      var r=parse(i.value);b.classList.toggle('bad',!!r.err);
-      if(r.empty){m.className='msg';m.textContent=''}
-      else if(r.err){m.className='msg err';m.textContent=r.err}
-      else{m.className='msg ok';m.textContent=verb+' '+r.n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' EGP'}
-    });
-  }
-  wire('vf-amount','vf-box','vf-msg','Send exactly');
-  wire('ip-amount','ip-box','ip-msg','Send exactly');
+  vi.addEventListener('input',vfUpdate);
+  vp.addEventListener('click',function(e){
+    if(vp.getAttribute('aria-disabled')==='true'){e.preventDefault();if(!vi.value.trim()){vm.className='msg err';vm.textContent='Enter the invoice amount first'}vi.focus()}
+  });
+  vfUpdate();
 })();
 </script>
 </body>
